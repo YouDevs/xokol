@@ -53,25 +53,39 @@
 
     <section class="py-24 md:py-40 bg-background-dark">
         <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
-            <div class="md:col-span-4">
-                <h3 class="text-xs font-bold text-primary uppercase tracking-[0.3em] mb-4">01. El Desaf&iacute;o</h3>
-                <h2 class="text-4xl font-bold tracking-tight uppercase leading-none">Redefinir lo<br>subterr&aacute;neo.</h2>
+        @foreach ($project->contentBlocks as $block)
+            @switch($block->type)
+                @case('title')
+                    <div class="md:col-span-4">
+                        {{-- <h3 class="text-xs font-bold text-primary uppercase tracking-[0.3em] mb-4">01. El Desaf&iacute;o</h3>
+                        <h2 class="text-4xl font-bold tracking-tight uppercase leading-none">Redefinir lo<br>subterr&aacute;neo.</h2> --}}
+                        <h2 class="text-4xl font-bold tracking-tight uppercase leading-none">
+                            {{ $block->title }}
+                        </h2>
+                    </div>
+                    @break
+                @case('content')
+                    <div class="md:col-span-8">
+                        <p class="text-xl md:text-2xl text-slate-300 font-light leading-relaxed">
+                            {{ $block->content }}
+                        </p>
+                    </div>
+                    @break
+                @case('image_path')
+                    <div class="col-span-1 md:col-span-12 w-screen relative left-1/2 -translate-x-1/2 px-4 md:px-10 py-10">
+                        <div class="w-full rounded-2xl overflow-hidden">
+                            <img
+                                alt="{{ $block->type }}"
+                                class="w-full h-full"
+                                src="{{ Storage::url($block->image_path) }}"
+                            />
+                        </div>
+                    </div>
+                    @break
+            @endswitch
+        @endforeach
             </div>
-            <div class="md:col-span-8">
-                <p class="text-xl md:text-2xl text-slate-300 font-light leading-relaxed">
-                    El objetivo fue crear un lenguaje gr&aacute;fico premium y crudo al mismo tiempo: tipograf&iacute;a agresiva, alto
-                    contraste y composiciones que transmiten energ&iacute;a en cada punto de contacto.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <section class="w-full px-4 md:px-10">
-        <div class="aspect-video w-full rounded-2xl overflow-hidden group">
-            <img alt="Detalle del proyecto" class="w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform duration-[2s]"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzic8C7ixQcYaoo29RPB0Ue7DvebGV5BMfjDxjskv8NQweD1dPzHvOHRK5SugTI5l2wA59gE2YzYGLcfA6Kp_1U_LyUNakd2mXdQYwYKfYpjfKZmHJ4YwVxnv-4-1Z67RlRo6UWk_yeWsx35F1hzWUjmjL2pTeVflciSpTQhLDMjr0hLH-rmuzMFsD_0Q6dqPNFA1td4PTBs0MrGbv6ae4lKeFQ8N-1gfPIjPqRcu2JVZWLrn0lG_QEYWefIqpVAnJuSoVwJPF69zn" />
-        </div>
-    </section>
+        </section>
 
     <section class="py-24 border-t border-white/5 bg-background-dark/50">
         <div class="max-w-7xl mx-auto px-6">
