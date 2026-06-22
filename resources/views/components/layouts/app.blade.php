@@ -38,6 +38,19 @@
         )
     </script>
 
+    <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet" />
+    <style>
+        .ql-container.ql-snow {
+            height: auto !important;
+        }
+
+        .ql-editor {
+            min-height: 6rem;
+            max-height: 25rem;
+            overflow-y: auto;
+        }
+    </style>
+
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
@@ -115,6 +128,9 @@
             </main>
         </div>
     </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
+    @stack('scripts')
 </body>
 
 </html>

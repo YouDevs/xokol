@@ -1,5 +1,47 @@
 <x-layouts.public :title="'XOKOL | Proyecto'">
 
+    @push('styles')
+    <style>
+        .project-title-block {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .project-title-block p,
+        .project-title-block h1,
+        .project-title-block h2,
+        .project-title-block h3 {
+            margin: 0;
+            color: #fff;
+            font-weight: 700;
+            line-height: 0.95;
+            letter-spacing: -0.04em;
+            text-transform: uppercase;
+        }
+        .project-title-block .ql-size-small {
+            font-size: 0.85rem;
+            letter-spacing: 0.35em;
+            line-height: 1.2;
+            display: inline-block;
+        }
+        .project-title-block .ql-size-large {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+        }
+        .project-title-block .ql-size-huge {
+            font-size: clamp(2.6rem, 5vw, 4.75rem);
+        }
+        .project-title-block h1 {
+            font-size: clamp(2.6rem, 5vw, 4.75rem);
+        }
+        .project-title-block h2 {
+            font-size: clamp(2.2rem, 4.5vw, 3rem);
+        }
+        .project-title-block h3 {
+            font-size: clamp(1.75rem, 3.6vw, 3rem);
+        }
+    </style>
+    @endpush
+
     <section class="relative h-screen w-full flex flex-col justify-end overflow-hidden">
         <div class="absolute inset-0 z-0">
             <img alt="Project Hero" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000"
@@ -59,9 +101,10 @@
                     <div class="md:col-span-4">
                         {{-- <h3 class="text-xs font-bold text-primary uppercase tracking-[0.3em] mb-4">01. El Desaf&iacute;o</h3>
                         <h2 class="text-4xl font-bold tracking-tight uppercase leading-none">Redefinir lo<br>subterr&aacute;neo.</h2> --}}
-                        <h2 class="text-4xl font-bold tracking-tight uppercase leading-none">
-                            {{ $block->title }}
-                        </h2>
+                        <div class="project-title-block">
+                            {!! $block->title !!}
+                        </div>
+
                     </div>
                     @break
                 @case('content')
