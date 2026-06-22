@@ -168,10 +168,18 @@
                             <input
                                 id="existing_block_title_{{ $loop->iteration }}"
                                 name="block_titles[]"
-                                type="text"
+                                type="hidden"
                                 class="w-full rounded-md border-gray-300 p-2 dark:border-gray-700 dark:bg-gray-900"
                                 value="{{ $block->title }}"
                             >
+
+                            <div
+                                id="block_title_editor_{{ $loop->iteration }}"
+                                data-quill-editor
+                                data-quill-input="#existing_block_title_{{ $loop->iteration }}"
+                            >
+                                
+                            </div>
                         </div>
 
                         <div x-show="selectedContentType === 'content'">
@@ -249,9 +257,17 @@
                         <input
                             id="block_title"
                             name="block_titles[]"
-                            type="text"
+                            type="hidden"
                             class="w-full rounded-md border-gray-300 p-2 dark:border-gray-700 dark:bg-gray-900"
                         >
+                        
+                        <div
+                            id="block_title_editor"
+                            data-quill-editor
+                            data-quill-input="#block_title"
+                        >
+                        </div>
+
                     </div>
 
                     <div x-show="selectedContentType === 'content'">
