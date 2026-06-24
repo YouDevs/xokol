@@ -39,6 +39,47 @@
         .project-title-block h3 {
             font-size: clamp(1.75rem, 3.6vw, 3rem);
         }
+
+        /* Estilos bloques de contenido */
+        .project-content-block {
+            color: rgb(203 213 225);
+            font-size: clamp(1.125rem, 2vw, 1.5rem);
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        .project-content-block > * + * {
+            margin-top: 1rem;
+        }
+
+        .project-content-block p {
+            margin: 0;
+        }
+
+        .project-content-block ul,
+        .project-content-block ol {
+            padding-left: 1.5rem;
+        }
+
+        .project-content-block ul {
+            list-style: disc;
+        }
+
+        .project-content-block ol {
+            list-style: decimal;
+        }
+
+        .project-content-block a {
+            color: #74ec18;
+            text-decoration: underline;
+        }
+
+        .project-content-block blockquote {
+            border-left: 3px solid rgba(116, 236, 24, 0.45);
+            padding-left: 1rem;
+            color: #fff;
+        }
+
     </style>
     @endpush
 
@@ -109,9 +150,9 @@
                     @break
                 @case('content')
                     <div class="md:col-span-8">
-                        <p class="text-xl md:text-2xl text-slate-300 font-light leading-relaxed">
-                            {{ $block->content }}
-                        </p>
+                        <div class="project-content-block">
+                            {!! $block->content !!}
+                        </div>
                     </div>
                     @break
                 @case('image_path')

@@ -35,23 +35,34 @@
             [{ list: "ordered" }, { list: "bullet" }],
             ["link", "blockquote"],
             ["clean"],
-        ]
+        ];
+
+        const contentToolbar = [
+            ["bold", "italic", "underline"],
+            [{ list: "ordered" }, { list: "bullet" }],
+            ["link", "blockquote"],
+            ["clean"],
+        ];
 
         document.addEventListener("DOMContentLoaded", () => {
             const initializeQuillEditors = () => {
                 document.querySelectorAll("[data-quill-editor]").forEach((editorElement) => {
-                
+
+                    const toolbarType = editorElement.dataset.quillToolbar == "content"
+                        ? "content":
+                        "title";
+
                     const inputSelector = editorElement.dataset.quillInput;
                     const hiddenInput = inputSelector ? document.querySelector(inputSelector) : null;
 
                     if (! hiddenInput) return;
 
                     console.log(hiddenInput);
-                    
+
                     const quill = new Quill(editorElement, {
                         theme: 'snow',
                         modules: {
-                            toolbar: titleToolbar,
+                            toolbar: toolbarType === "content" ? contentToolbar: titleToolbar,
                         }
                     });
 
@@ -64,6 +75,8 @@
                             ? "":
                             quill.root.innerHTML;
                     }
+
+                    syncEditorContent();
 
                     quill.on("text-change", syncEditorContent);
 
