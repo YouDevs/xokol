@@ -177,8 +177,8 @@
                                 id="block_title_editor_{{ $loop->iteration }}"
                                 data-quill-editor
                                 data-quill-input="#existing_block_title_{{ $loop->iteration }}"
+                                data-quill-toolbar="title"
                             >
-                                
                             </div>
                         </div>
 
@@ -187,13 +187,21 @@
                                 Texto enriquecido
                             </label>
 
-                            <textarea
+                            <input
                                 id="existing_block_content_{{ $loop->iteration }}"
                                 name="block_contents[]"
-                                rows="5"
-                                data-rich-text="true"
+                                type="hidden"
                                 class="w-full rounded-md border-gray-300 p-2 dark:border-gray-700 dark:bg-gray-900"
-                            >{{$block->content}}</textarea>
+                                value="{{$block->content}}"
+                            />
+
+                            <div
+                                id="block_content_editor_{{ $loop->iteration }}"
+                                data-quill-editor
+                                data-quill-input="#existing_block_content_{{ $loop->iteration }}"
+                                data-quill-toolbar="content"
+                            >
+                            </div>
                         </div>
 
                         <div x-show="selectedContentType === 'image_path'">
@@ -260,11 +268,12 @@
                             type="hidden"
                             class="w-full rounded-md border-gray-300 p-2 dark:border-gray-700 dark:bg-gray-900"
                         >
-                        
+
                         <div
                             id="block_title_editor"
                             data-quill-editor
                             data-quill-input="#block_title"
+                            data-quill-toolbar="title"
                         >
                         </div>
 
@@ -272,17 +281,24 @@
 
                     <div x-show="selectedContentType === 'content'">
                         <label class="mb-1 block text-sm font-medium" for="block_content">
-                            Texto enriquecido
+                            Contenido
                         </label>
 
-                        <textarea
+                        <input
                             id="block_content"
                             name="block_contents[]"
-                            rows="5"
-                            data-rich-text="true"
+                            type="hidden"
                             class="w-full rounded-md border-gray-300 p-2 dark:border-gray-700 dark:bg-gray-900"
-                        ></textarea>
-                    </div>
+                        />
+
+                        <div
+                            id="block_content_editor"
+                            data-quill-editor
+                            data-quill-input="#block_content"
+                            data-quill-toolbar="content"
+                        >
+                        </div>
+                    </>
 
                     <div x-show="selectedContentType === 'image_path'">
                         <label class="mb-1 block text-sm font-medium" for="block_image">
