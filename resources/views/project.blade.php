@@ -1,6 +1,8 @@
 <x-layouts.public :title="'XOKOL | Proyecto'">
 
     @push('styles')
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@glidejs/glide/dist/css/glide.core.min.css">
+
     <style>
         .project-title-block {
             display: flex;
@@ -78,6 +80,14 @@
             border-left: 3px solid rgba(116, 236, 24, 0.45);
             padding-left: 1rem;
             color: #fff;
+        }
+
+        .related-project-services {
+            color: rgb(148 163 184);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.25em;
+            text-transform: uppercase
         }
 
     </style>
@@ -184,22 +194,33 @@
                         href="{{ route('index') }}#proyectos">Ver todos <span
                             class="material-symbols-outlined group-hover:translate-x-2 transition-transform">arrow_forward</span></a>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-                    @foreach ($relatedProjects as $related)
-                        <article class="group cursor-pointer">
-                            <a href="{{ route('project', $related) }}">
-                                <div class="aspect-[16/10] rounded-2xl overflow-hidden mb-6 bg-card-dark border border-white/10">
-                                    <img alt="{{ $related->title }}"
-                                        class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
-                                        src="{{ Storage::url($related->image_carousel) }}" />
-                                </div>
-                                <div class="flex justify-between items-start">
-                                    <h4 class="text-2xl font-bold uppercase tracking-tight mb-2">{{ $related->title }}</h4>
-                                    <span class="material-symbols-outlined text-primary opacity-0 group-hover:opacity-100 transition-opacity">north_east</span>
-                                </div>
-                            </a>
-                        </article>
-                    @endforeach
+                <div class="glide related-projects-glide">
+                    <div class="glide__track" data-glide-el="track">
+                        <ul class="glide__slides">
+                            @foreach ($relatedProjects as $related)
+                            <li class="glide__slide">
+                                <article class="group cursor-pointer h-full">
+                                    <a class="related-project-card" href="{{ route('project', $related) }}">
+                                        <div class="aspect-[16/10] rounded-2xl overflow-hidden mb-6 bg-card-dark border border-white/10">
+                                            <img alt="{{ $related->title }}"
+                                                class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
+                                                src="{{ Storage::url($related->image_carousel) }}" />
+                                        </div>
+                                        <div class="flex justify-between items-start gap-4">
+                                            <div>
+                                                <h4 class="text-2xl font-bold uppercase tracking-tight mb-2">{{ $related->title }}</h4>
+                                                <p class="related-project-services">
+                                                    {{ $related->services->pluck('name')->join(' / ') }}
+                                                </p>
+                                            </div>
+                                            <span class="material-symbols-outlined text-primary opacity-0 group-hover:opacity-100 transition-opacity">north_east</span>
+                                        </div>
+                                    </a>
+                                </article>
+                            </li>
+                            @endforeach
+                        </ul>
+                    </div>
                 </div>
             @endif
         </div>
@@ -217,4 +238,31 @@
         </div>
     </section>
 
+    @push('scripts')
+    <script src="https://cdn.jsdelivr.net/npm/@glidejs/glide/dist/glide.min.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        let relatedProjectsCarousel = document.querySelector('.related-projects-glide');
+
+        if (!relatedProjectsCarousel) {
+            return;
+        }
+
+        new Glide(relatedProjectsCarousel, {
+            type: 'carousel',
+            perView: 2,
+            gap: 32,
+            bound: true,
+            breakpoints: {
+                1024: {
+                    perView: 1.25
+                },
+                768: {
+                    perView: 1
+                }
+            }
+        }).mount();
+    });
+    </script>
+    @endpush
 </x-layouts.public>
