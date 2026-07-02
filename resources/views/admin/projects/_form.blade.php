@@ -298,7 +298,7 @@
                             data-quill-toolbar="content"
                         >
                         </div>
-                    </>
+                    </div>
 
                     <div x-show="selectedContentType === 'image_path'">
                         <label class="mb-1 block text-sm font-medium" for="block_image">
