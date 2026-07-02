@@ -5,6 +5,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProjectController;
+use App\Models\Service;
+use App\Models\Project;
 
 Route::get('/', [HomeController::class, 'index'])->name('index');
 Route::post('/contact', [HomeController::class, 'sendContactFormEmail'])->name('contact');
@@ -12,7 +14,15 @@ Route::post('/contact', [HomeController::class, 'sendContactFormEmail'])->name('
 route::get('/project/{project}', [ProjectController::class, 'index'])->name('project');
 route::post('/project/{project}/register-like', [ProjectController::class, 'registerLike'])->name('project.register-like');
 
-Route::view('dashboard', 'dashboard')
+Route::get('dashboard', function () {
+    $servicesCount = Service::count();
+    $projectsCount = Project::count();
+
+    return view('dashboard', [
+        'servicesCount' => $servicesCount,
+        'projectsCount' => $projectsCount,
+    ]);
+})
     ->middleware(['auth', 'verified'])
     ->name('dashboard');
 
